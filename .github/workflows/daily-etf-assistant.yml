@@ -1,4 +1,4 @@
-name: Daily QQQ Check
+name: Daily ETF Assistant
 
 on:
   schedule:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  evaluate-qqq:
+  evaluate-etfs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -23,9 +23,18 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run QQQ evaluation
+      - name: Restore evaluation state
+        uses: actions/cache@v4
+        with:
+          path: .runtime
+          key: etf-state-${{ github.run_id }}
+          restore-keys: |
+            etf-state-
+
+      - name: Run ETF evaluation
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-          ENTRY_PRICE: ${{ secrets.ENTRY_PRICE }}
-          POSITION_SIZE: ${{ secrets.POSITION_SIZE }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
+          CONFIG_JSON: ${{ secrets.CONFIG_JSON }}
         run: python src/evaluate_qqq.py

@@ -1,6 +1,27 @@
 {
-  "symbol": "QQQ",
-  "entry_price": null,
-  "position_size": null,
-  "timezone": "Asia/Tokyo"
+  "timezone": "Asia/Tokyo",
+  "chart_dir": "charts",
+  "state_path": ".runtime/state.json",
+  "notification_mode": "always",
+  "investment": 500000,
+  "investment_currency": "JPY",
+  "fx_rate": 150.0,
+  "symbols": [
+    {
+      "symbol": "QQQ",
+      "entry_price": null
+    },
+    {
+      "symbol": "SMH",
+      "entry_price": 520
+    },
+    {
+      "symbol": "SOXX",
+      "entry_price": null
+    },
+    {
+      "symbol": "IWM",
+      "entry_price": null
+    }
+  ]
 }
